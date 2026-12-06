@@ -1,0 +1,28 @@
+
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="auth-page">
+    <div class="auth-card logout-card">
+
+        <div class="logout-icon">✓</div>
+
+        <p class="auth-label">SESSION ENDED</p>
+
+        <h1>Successfully Signed Out</h1>
+
+        <p class="auth-description">
+            You have successfully logged out of your account.
+            Thank you for visiting!
+        </p>
+
+        <a href="{{ url_for('login') }}" class="auth-button">
+            Return to Sign In
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}

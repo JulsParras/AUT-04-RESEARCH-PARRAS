@@ -1,0 +1,206 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- HEADER -->
+    <header class="dashboard-header">
+        <p class="dashboard-label">ENGINEERING DATA ANALYTICS | AUT-04</p>
+        <h1>Research Dashboard</h1>
+        <p>Steering Input versus Vehicle Velocity</p>
+        <span>Autonomous Systems and Robotics</span>
+    </header>
+
+    <!-- RESEARCH OVERVIEW -->
+    <section class="dashboard-section">
+        <h2>Research Overview</h2>
+        <p>
+            This study examines the relationship between steering
+            input and vehicle speed using simulated self-driving
+            car data.
+        </p>
+        <p>
+            The analysis focuses on how vehicle speed varies
+            under different steering conditions, including
+            straight driving, left turns, and right turns.
+        </p>
+    </section>
+
+    <!-- DATASET SUMMARY -->
+    <section class="dashboard-section">
+        <h2>Dataset Summary</h2>
+
+        <div class="stats-container">
+
+            <div class="stat-card">
+                <p>Total Observations</p>
+                <h2>{{ total_observations }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Dataset Variables</p>
+                <h2>7</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Missing Values</p>
+                <h2>0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Duplicate Rows</p>
+                <h2>0</h2>
+            </div>
+
+        </div>
+
+        <p class="dataset-source">
+            Source: Self Driving Car Simulator — Kaggle
+        </p>
+    </section>
+
+    <!-- STATISTICAL FINDINGS -->
+    <section class="dashboard-section">
+        <h2>Statistical Findings</h2>
+
+        <div class="stats-container">
+
+            <div class="stat-card">
+                <p>Average Steering Input</p>
+                <h2>{{ "%.4f"|format(avg_steering) }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Average Speed</p>
+                <h2>{{ "%.4f"|format(avg_speed) }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Steering Standard Deviation</p>
+                <h2>0.3892</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Speed Standard Deviation</p>
+                <h2>3.2689</h2>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- DRIVING CONDITIONS -->
+    <section class="dashboard-section">
+        <h2>Driving Conditions</h2>
+
+        <div class="finding-card">
+            <h3>Straight Driving vs. Turning</h3>
+            <p><strong>18,997</strong> straight-driving observations (58.55%)</p>
+            <p><strong>13,446</strong> turning observations (41.45%)</p>
+        </div>
+
+        <div class="finding-card">
+            <h3>Left vs. Right Turns</h3>
+            <p>Left: <strong>7,617</strong> observations</p>
+            <p>Right: <strong>5,829</strong> observations</p>
+            <p>Average left-turn speed: 9.21</p>
+            <p>Average right-turn speed: 9.05</p>
+        </div>
+    </section>
+
+    <!-- VISUALIZATIONS -->
+    <section class="dashboard-section">
+        <h2>Data Visualizations</h2>
+
+        <div class="graph-placeholder">
+            <h3>Steering Input vs. Speed</h3>
+            {{ scatter_graph|safe }}
+        </div>
+
+        <div class="graph-placeholder">
+            <h3>Steering Input Distribution</h3>
+            {{ steering_graph|safe }}
+        </div>
+
+        <div class="graph-placeholder">
+            <h3>Vehicle Speed Distribution</h3>
+            {{ speed_graph|safe }}
+        </div>
+    </section>
+
+
+<!-- ANIMATIONS -->
+<section class="dashboard-section">
+    <h2>Animated Visualizations</h2>
+    <p>
+        Explore how steering input and vehicle speed
+        change across the recorded observations.
+    </p>
+
+    <div class="graph-placeholder">
+        <h3>Animated Scatter Plot</h3>
+
+        <iframe
+            src="{{ url_for('serve_animation', filename='animated_scatter.html') }}"
+            width="100%"
+            height="550"
+            style="border: none;"
+            loading="lazy">
+        </iframe>
+    </div>
+
+    <div class="graph-placeholder">
+        <h3>Progressive Steering Line Graph</h3>
+
+        <iframe
+            src="{{ url_for('serve_animation', filename='steering_line.html') }}"
+            width="100%"
+            height="550"
+            style="border: none;"
+            loading="lazy">
+        </iframe>
+    </div>
+</section>
+
+    <!-- KEY FINDINGS -->
+    <section class="dashboard-section">
+        <h2>Key Research Findings</h2>
+
+        <div class="finding-card">
+            <h3>Steering and Speed Correlation</h3>
+            <h2>r = 0.0518</h2>
+            <p>
+                The results indicate a very weak positive
+                linear relationship between signed steering
+                input and vehicle speed.
+            </p>
+        </div>
+
+        <div class="finding-card">
+            <h3>Research Interpretation</h3>
+            <p>
+                Within this dataset, steering input is a weak
+                indicator of vehicle speed. The results do not
+                show a substantial linear relationship between
+                the two variables.
+            </p>
+        </div>
+    </section>
+
+    <!-- LIMITATIONS -->
+    <section class="dashboard-section">
+        <h2>Research Limitations</h2>
+
+        <ul>
+            <li>The dataset contains simulated rather than real-world driving data.</li>
+            <li>Steering values are normalized inputs, not actual angles in degrees.</li>
+            <li>The speed measurement unit has not been verified.</li>
+            <li>The dataset has no timestamp or road geometry information.</li>
+            <li>Correlation does not establish causation.</li>
+        </ul>
+    </section>
+
+</div>
+
+{% endblock %}
