@@ -120,7 +120,7 @@ nav a:hover {
 }
 
 .section-heading h2 {
-    font-size: 32px;
+    font-size: 25px;
     margin-top: 10px;
 }
 
@@ -129,7 +129,7 @@ nav a:hover {
     margin: 10px auto 20px;
     color: #690118;
     line-height: 1.5;
-    font-size: 25px;
+    font-size: 19px;
 }
 
 /* FEATURE CARDS */
@@ -137,7 +137,7 @@ nav a:hover {
 .feature-container {
     display: flex;
     justify-content: center;
-    gap: 25px;
+    gap: 20px;
     flex-wrap: wrap;
 }
 
@@ -289,7 +289,7 @@ nav a:hover {
 }
 
 .dashboard-header h1 {
-    font-size: 34px;
+    font-size: 20px;
     margin: 12px 0;
 }
 
